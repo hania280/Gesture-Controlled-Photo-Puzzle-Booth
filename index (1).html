@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PuzzleCam — Photo Booth Puzzle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="errorBanner" role="alert"></div>
+
+<div id="app">
+  <!-- ── STAGE ── -->
+  <div id="stage">
+    <!-- Hidden video source -->
+    <video id="webcam" playsinline muted></video>
+
+    <!-- Main render canvas -->
+    <canvas id="sceneCanvas"></canvas>
+
+    <!-- HUD: Top bar -->
+    <header class="hud-top" aria-label="Status bar">
+      <div class="brand">
+        <span>PuzzleCam</span>
+        <small>v2.0</small>
+      </div>
+      <div class="status-pill" role="status" aria-live="polite">
+        <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+        <span id="statusText">iniciando…</span>
+      </div>
+    </header>
+
+    <!-- HUD: Score / timer badge -->
+    <div class="progress-badge" id="progressBadge" aria-live="polite">
+      <span id="progressText"></span>
+      <span id="timerText" class="timer-inline"></span>
+    </div>
+
+    <!-- HUD: Score badge -->
+    <div class="score-badge" id="scoreBadge" aria-live="polite">
+      <span class="score-label">puntos</span>
+      <span id="scoreValue">0</span>
+    </div>
+
+    <!-- HUD: Bottom legend -->
+    <footer class="hud-bottom" aria-label="Controls legend">
+      <div class="gesture-key" role="list">
+        <div class="gesture-key__item" role="listitem">
+          <span class="gesture-key__swatch gesture-key__swatch--pinch" aria-hidden="true"></span>
+          <span>pinch = agarrar pieza</span>
+        </div>
+        <div class="gesture-key__item" role="listitem">
+          <span class="gesture-key__swatch gesture-key__swatch--frame" aria-hidden="true"></span>
+          <span>2 manos = encuadrar</span>
+        </div>
+        <div class="gesture-key__item" role="listitem">
+          <span class="gesture-key__swatch gesture-key__swatch--fist" aria-hidden="true"></span>
+          <span>puño = guardar / reiniciar</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Loading overlay -->
+    <div id="loadingOverlay" role="dialog" aria-modal="true" aria-label="Cargando">
+      <div class="loader-brand">PuzzleCam</div>
+      <div class="loader-bar" aria-hidden="true"></div>
+      <p class="loader-text" id="loaderText">Cargando modelo de manos…</p>
+      <button class="loader-retry hidden" id="loaderRetry" type="button">Reintentar</button>
+    </div>
+  </div>
+
+  <!-- ── GALLERY SIDEBAR ── -->
+  <aside id="gallery" aria-label="Galería de fotos">
+    <div class="gallery-head">
+      <h2 class="gallery-title">Tira</h2>
+      <span class="gallery-count" id="galleryCount" aria-live="polite">0 / 3</span>
+    </div>
+
+    <div class="strip-complete-msg" id="stripCompleteMsg" role="status">
+      ¡Tira completa!<br/>Descarga o reinicia para continuar.
+    </div>
+
+    <div class="gallery-strip" id="galleryStrip" role="list" aria-label="Fotos guardadas">
+      <p class="gallery-empty" id="galleryEmpty">
+        Resuelve el rompecabezas y cierra el puño para guardar una foto.
+      </p>
+    </div>
+
+    <!-- Stats panel -->
+    <div class="gallery-stats" id="galleryStats">
+      <div class="stat-item">
+        <span class="stat-label">mejor tiempo</span>
+        <span class="stat-value" id="bestTime">—</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">puntuación más alta</span>
+        <span class="stat-value" id="highScore">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">resueltos</span>
+        <span class="stat-value" id="solvedCount">0</span>
+      </div>
+    </div>
+
+    <div class="gallery-actions">
+      <button class="gallery-btn" id="downloadStripBtn" disabled type="button">
+        Descargar tira
+      </button>
+      <button class="gallery-btn gallery-btn--danger" id="resetAllBtn" type="button">
+        Reiniciar todo
+      </button>
+    </div>
+  </aside>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
